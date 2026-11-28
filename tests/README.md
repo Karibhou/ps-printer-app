@@ -91,8 +91,10 @@ each with its own `PORT`, state volume and `PRINTER_APP_INSTANCE`, and one witho
 `PRINTER_APP_INSTANCE`. The named instances must both serve, report their distinct,
 sanitized names over IPP Get-System-Attributes (`ipp-request.py`) and in the web
 interface title, and advertise them as `_ipps-system._tcp` on their own port with
-their avahi-daemon; the unnamed one must keep `PostScript Printer Application`. An
-instance started with `PRINTER_APP_SERVER_OPTIONS=no-web-interface` must still
+their avahi-daemon; the unnamed one must keep `PostScript Printer Application`.
+For that instance, `/logs` must answer 200 via loopback and 403 via the host's
+non-loopback IPv4 address. The host must have an IPv4 default route for this
+check. An instance started with `PRINTER_APP_SERVER_OPTIONS=no-web-interface` must still
 accept a printer added over IPP and answer Get-Printer-Attributes for it, while
 `/`, `/addppd` and the printer's `/…/device` page answer 404 (as do `/logs` and
 `/logfile.txt`); the same printer and those first three paths answer 200 on an instance with the web interface, so the 404 is the

@@ -170,6 +170,30 @@ for row in "${instances[@]}"; do
   echo "  ok: $name serves port $instance_port as '$system_name'"
 done
 
+echo "== Web administration is restricted to loopback =="
+# A connection to the host's non-loopback address uses that address as its
+# source as well. The UDP connect only selects a route; it sends no traffic.
+host_ip="$(python3 -c '
+import ipaddress
+import socket
+
+with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+    sock.connect(("1.1.1.1", 53))
+    address = sock.getsockname()[0]
+    if ipaddress.ip_address(address).is_loopback:
+        raise SystemExit("default route uses a loopback address")
+    print(address)
+')" || fail "cannot determine a non-loopback IPv4 address"
+for probe in "127.0.0.1|200" "$host_ip|403"; do
+  IFS='|' read -r address expected <<<"$probe"
+  code="$(curl --noproxy '*' --silent --show-error --output /dev/null --write-out '%{http_code}' \
+    "http://${address}:$((port + 2))/logs")" ||
+    fail "GET /logs through $address failed"
+  [[ "$code" == "$expected" ]] ||
+    fail "GET /logs through $address answered $code, expected $expected"
+done
+echo "  ok: /logs answers 200 on loopback and 403 on $host_ip"
+
 # Only the named instances: the default name may already be advertised by
 # another application on the network, which this test does not own. The
 # resolved service must point at the instance's own port.
