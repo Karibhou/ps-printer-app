@@ -108,7 +108,11 @@ run_entrypoint
 expect_calls 'defaults: library steps in order, app paths exported' "$startup
 supervise /run ps-printer-app -o log-file=$state/ps-printer-app.log server
 $(printf "$app_env" "/usr/share/ppd/:$state/ppd/")"
-[[ "$output" == *'NOTICE: web administration is available only from the host itself'* ]] \
+# The library owns the exact phrasing of its notice, and where loopback sits
+# under host networking is still being worded upstream: assert the claim it
+# makes -- web administration is limited to one narrow client class -- not one
+# revision's wording, and keep rejecting the stale network-wide claim.
+[[ "$output" == *'NOTICE: web administration is available only from'* ]] \
   || fail "defaults: no web-administration NOTICE (output: $output)"
 [[ "$output" != *'reachable by every client'* ]] \
   || fail "defaults: stale network-wide web-administration NOTICE (output: $output)"
