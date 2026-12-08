@@ -1,0 +1,47 @@
+# Editor settings for this repository; see https://editorconfig.org.
+# These describe the conventions the existing files already follow.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# C sources follow the CUPS/PAPPL style: two-space indents, with tabs
+# (eight columns wide) used to line up comments and declarations.
+[*.{c,h}]
+indent_style = space
+indent_size = 2
+tab_width = 8
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[*.sh]
+indent_style = space
+indent_size = 2
+
+[*.{yml,yaml,bst,conf}]
+indent_style = space
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+
+[Justfile]
+indent_style = space
+indent_size = 4
+
+# Markdown uses two trailing spaces for a hard line break.
+[*.md]
+trim_trailing_whitespace = false
+
+# Patches, PPDs and PostScript must stay byte-for-byte as they are.
+[*.{patch,ppd,ps}]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
