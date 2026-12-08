@@ -232,6 +232,10 @@ x86_64 and aarch64 build and `just verify` checks gate every commit. Renovate
 keeps the fsdk-containers junction (`elements/fsdk-containers.bst`) on
 fsdk-containers `main` and automerges each bump once those checks pass.
 
+Reviewers check every pull request against
+[docs/review-rubric.md](docs/review-rubric.md): patches, PPD and driver lists,
+the fsdk-containers pin, and the OCI image build.
+
 Every push to `main` makes `registry-actions.yml` rebuild and verify both
 architectures and publish an amd64+arm64 GHCR index, keyless cosign-signed
 (index and both architecture manifests), with a signed SPDX SBOM and build
